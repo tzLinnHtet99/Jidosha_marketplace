@@ -1,10 +1,9 @@
-<!--  -->
 <?php include_once('./includes/headerNav.php'); ?>
 <?php require_once './includes/topheadactions.php'; ?>
 <?php require_once './includes/mobilenav.php'; ?>
 
 <?php
-// work on getting string with spaces from url
+
 $category_ID = "";
 if (isset($_GET['category'])) {
   $category_ID = $_GET['category'];
@@ -20,36 +19,26 @@ $items = get_items_by_category_items($category_ID);
     - HEADER
   -->
 <header>
-  <!-- top head action, search etc in php -->
-  <!-- inc/topheadactions.php -->
+
   <?php require_once './includes/topheadactions.php'; ?>
-  <!-- desktop navigation -->
-  <!-- inc/desktopnav.php -->
+
   <?php require_once './includes/desktopnav.php' ?>
-  <!-- mobile nav in php -->
-  <!-- inc/mobilenav.php -->
+
   <?php require_once './includes/mobilenav.php'; ?>
 
 </header>
 
-<!--
-    - MAIN
-  -->
+
 
 <main>
 
   <div class="product-container">
     <div class="container">
-      <!--
-          - SIDEBAR
-        -->
-      <!-- CATEGORY SIDE BAR MOBILE MENU -->
-    <?php require_once 'includes/categorysidebar.php' ?>
 
-      <!-- ############################# -->
+      <?php require_once 'includes/categorysidebar.php' ?>
 
       <div class="product-box">
-        <!-- get id and url for each category and display its dat from table her in this secton -->
+
         <div class="product-main">
 
 
@@ -62,17 +51,16 @@ $items = get_items_by_category_items($category_ID);
             while ($row = mysqli_fetch_assoc($items)) {
 
             ?>
-              <!-- display all category products -->
+
               <div class="showcase">
                 <div class="showcase-banner">
                   <img src="./admin/upload/<?php
-                                                      echo $row['product_img']
-                                                      ?>" alt="Mens Winter Leathers Jackets" width="300" class="product-img default" />
+                                            echo $row['product_img']
+                                            ?>" alt="Mens Winter Leathers Jackets" width="300" class="product-img default" />
                   <img src="./admin/upload/<?php
-                                                      echo $row['product_img']
-                                                      ?>" alt="Mens Winter Leathers Jackets" width="300" class="product-img hover" />
-                  <!-- Applying coditions on dicount and sale tags  -->
-                  <!--  -->
+                                            echo $row['product_img']
+                                            ?>" alt="Mens Winter Leathers Jackets" width="300" class="product-img hover" />
+
                   <?php
                   if ($new_product_counter == 1) {
                   ?>
@@ -112,10 +100,10 @@ $items = get_items_by_category_items($category_ID);
 
                   <div class="price-box">
                     <p class="price">
-                      $<?php echo $row['discounted_price'] ?>
+                      $<?php echo $row['product_price'] ?>
                     </p>
                     <del>
-                      $<?php echo $row['product_price'] ?>
+                      $<?php echo $row['discounted_price'] ?>
                     </del>
                   </div>
                 </div>
@@ -126,21 +114,11 @@ $items = get_items_by_category_items($category_ID);
             }
 
             ?>
-            <!--  -->
           </div>
         </div>
       </div>
     </div>
   </div>
-
-  <!--
-      - TESTIMONIALS, CTA & SERVICE
-    -->
-
-  <!--
-      - BLOG
-    -->
-
 </main>
 
 <?php require_once './includes/footer.php'; ?>

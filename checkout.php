@@ -1,14 +1,10 @@
 <?php   include_once('./includes/headerNav.php'); ?>
 <div class="overlay" data-overlay></div>
-<!--
-    - HEADER
-  -->
+
 <header>
-  <!-- top head action, search etc in php -->
-  <!-- inc/topheadactions.php -->
+
   <?php require_once './includes/topheadactions.php'; ?>
-  <!-- mobile nav in php -->
-  <!-- inc/mobilenav.php -->
+
   <?php require_once './includes/mobilenav.php'; ?>
 
     <style>
@@ -358,6 +354,7 @@ input {
     font-size: 13px;
 }
 
+
 .Add-child-section .child-dob p {
     font-size: 25px;
     font-weight: 700;
@@ -510,7 +507,7 @@ input {
                                     <input type="text" placeholder="A5">
                                 </div>
 
-                            </div>
+</div>
                             <div class="child-detail-inner">
                               
                                 <div class="child-fields child-fields6">
@@ -545,57 +542,64 @@ input {
                          
                             <div class="child-register-btn">
                                 <span class="error-ms"></span>
-                                <p onclick="checkFields()">Proceed To Pay</p>
+                                <p onclick="checkFields()">Proceed To Order</p>
                             </div>
 
 
                         </div>
 
-                    </section>
-
-                    
-                   
-                        
+                    </section>                  
                     </div>
 
-                    
-
-
-
-
             </div>
-
+            
 
 
             <script>
-                let fields = document.querySelectorAll('.child-fields input');
-                let error = document.querySelector('.error-ms');
-                function checkFields(){
-                    console.log(fields);
-                for(let i = 0 ; i < 9 ; i++)
-                {
-                    if(fields[i].value === '')
-                    {
-                        error.innerHTML = "Please fill all fields. " ;
-                    }else{
-                        error.innerHTML = "Sorry ! its Looks like its not available in your Country.  " ;
+                
+                function checkFields() {
+        let fields = document.querySelectorAll('.child-fields input');
+        let error = document.querySelector('.error-ms');
+        let allFilled = true;
 
-                    }
-                } 
+        // Check if all fields are filled
+        for (let i = 0; i < fields.length; i++) {
+            if (fields[i].value.trim() === '') { // Ensure no field is empty
+                error.innerHTML = "Please fill all fields.";
+                allFilled = false;
+                break; // Stop checking further
+            }
+        }
 
-  }
+        // If all fields are filled, proceed with success actions
+        if (allFilled) {
+            // Hide the checkout form and display a thank you message
+            document.querySelector('.appointments-section').innerHTML = `
+                <div class="thank-you-message">
+                    <p>Thank you for your purchase!</p>
+                    <p>Your order is being processed.</p>
+                    <button onclick="goBackToCart()">Go Back to Cart</button>
+                </div>
+            `;
 
-            
+           
+            localStorage.removeItem('cart.php'); 
 
-            
+
+        } else {
+            // If not all fields are filled, show the error message
+            error.style.color = "red";
+        }
+    }
+
+    function goBackToCart() {
+        
+        // Redirect the user back to the cart page
+        window.location.href = '/cart.php'; // Adjust this to your cart URL
+    }
+
             </script>
           
 </body>
-
-
-
-
-
-
 
 <?php require_once './includes/footer.php'; ?>

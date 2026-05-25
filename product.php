@@ -1,11 +1,9 @@
 
 <head>
 
-  <!-- TODO: Work on the image sacling -->
+  <!--image sacling -->
     <style>
       .product_image_box{
-    /* border: 1px solid red; */
-
       width: 50%;
       display: flex;
       flex-direction: column;
@@ -14,10 +12,6 @@
       }
     
         .pimage{
-    /* border: 6px solid red; */
-      /* width: 40%;
-  height: 100%;
-  object-fit: scale-down; */
     width: 100%;
   height: 100%;
   -o-object-fit: cover;
@@ -26,20 +20,11 @@
         
       }
         #image-pr{
-/*             
-            height:80%;
-            width:50% */
-          /* width: 40%;
-          height: 450px; */
+
         }
         .img-magnifier-container {
           position:absolute;
-         /*top:8%;
-         left:20%;  */
-         /* width:100%;
-         height:100%
-               /* width: 65%;
-      height: 450px; */
+      
        }
 
 
@@ -49,7 +34,7 @@
         opacity:0.1;
         border-radius: 5%;
         cursor: none;
-       /*Set the size of the magnifier glass:*/
+
         width: 20px;
         height: 20px;
       }
@@ -57,7 +42,7 @@
         opacity:1;
         border-radius: 10%;
         cursor: none;
-       /*Set the size of the magnifier glass:*/
+
         width: 130px;
         height: 130px;
       }
@@ -127,17 +112,6 @@ function magnify(imgID, zoom) {
 
 <?php
 
-// $sql11 ="SELECT * FROM  products WHERE product_id='{$_GET['id']}';";
-// $sql11 ="SELECT * FROM  products WHERE product_id=10";
-// $result11 = $conn->query($sql11);
-// $row11 = $result11->fetch_assoc();
-// $conn->close();
-// $product_ID = 34;
-// $result11 = get_product($product_ID);
-// $row11 = $result11->fetch_assoc();
-// $conn->close();
-
-
 ?>
 
 <div class="product_image_box">
@@ -148,14 +122,9 @@ function magnify(imgID, zoom) {
 </div>
   <!-- </div> -->
 </div>
-
-
-
-
 <script>
 /* Initiate Magnify Function
 with the id of the image, and the strength of the magnifier glass:*/
 magnify("image-pr", 3);
 </script>
-
 <script src="./js/increament.js"></script>

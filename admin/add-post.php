@@ -43,6 +43,39 @@
           required="required"
         />
       </div>
+
+      <div class="col-md-6">
+    <label for="brand" class="form-label">Brand</label>
+    <input
+        type="text"
+        name="prod-brand"
+        class="form-control"
+        placeholder="Brand (e.g., Toyota)"
+        required="required"
+    />
+</div>
+<div class="col-md-6">
+    <label for="model" class="form-label">Model</label>
+    <input
+        type="text"
+        name="prod-model"
+        class="form-control"
+        placeholder="Model (e.g., Corolla)"
+        required="required"
+    />
+</div>
+<div class="col-md-6">
+    <label for="year" class="form-label">Year</label>
+    <input
+        type="number"
+        name="prod-year"
+        class="form-control"
+        placeholder="Year (e.g., 2021)"
+        required="required"
+    />
+</div>
+
+
       <div class="col-md-6">
         <label for="inputEmail4" class="form-label">Price</label>
         <input
@@ -86,9 +119,12 @@
       <div class="col-md-6">
         <label for="inputState" class="form-label">Category</label>
         <select name="prod-category" value="" class="form-select">
-          <option value="all" selected>All</option>
-          <option value="men">Men</option>
-          <option value="women">Women</option>
+          <option value="toyota">Toyota</option>
+          <option value="bmw">BMW</option>
+          <option value="honda" selected>Honda</option>
+          <option value="suzuki" selected>Suziki</option>
+          <option value="mercedes" selected>Mercedes</option>
+
         </select>
       </div>
       <div class="col-12">
@@ -112,10 +148,9 @@
         </label>
       </div>
       <div class="col-12">
-        <button type="submit" name="submit" class="btn btn-primary">Add</button>
+        <button type="submit" name="submit" class="btn btn-danger">Add</button>
       </div>
     </form>
-                  <!--/Form -->
  </div>
 </div>
 

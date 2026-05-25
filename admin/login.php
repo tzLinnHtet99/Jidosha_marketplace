@@ -65,7 +65,6 @@
       </div>
       <h4>Admin Panel Login</h4>
       <div class="row mb-3">
-        <!-- <label for="inputEmail3" class="col-sm-2 col-form-label">Email</label> -->
         <div class="col-sm-12">
           <input
             id="inputEmail"
@@ -78,9 +77,7 @@
         </div>
       </div>
       <div class="row mb-3">
-        <!-- <label for="inputPassword3" class="col-sm-2 col-form-label"
-          >Password</label
-        > -->
+     
         <div class="col-sm-12">
           <input
             id="inputPassword"
@@ -114,7 +111,6 @@
                 die();
             } else {
                 $email = mysqli_real_escape_string($conn, $_POST['userEmail']);
-                //   $password = md5($_POST['password']);
                 $password =$_POST['password'];
             
                 $sql = "SELECT customer_email, customer_pwd FROM customer WHERE customer_email = '{$email}' AND customer_pwd= '{$password}'";

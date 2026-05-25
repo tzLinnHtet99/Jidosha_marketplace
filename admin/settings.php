@@ -90,10 +90,9 @@
       </div>
 
       <div class="col-12">
-        <button type="submit" class="btn btn-primary">Update</button>
+        <button type="submit" class="btn btn-danger">Update</button>
       </div>
     </form>
-                  <!--/Form -->
                   <?php
                       }
                     }

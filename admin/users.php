@@ -69,12 +69,12 @@ while($row = $result->fetch_assoc()) {
       <td><?php echo $row["customer_role"] ?></td>
       <td>
         <a class="fn_link" href="update-user.php?id=<?php echo $row["customer_id"] ?>">
-        <i class='fa fa-edit'></i>
+        <i class='fa fa-edit' style="color:red;"></i>
         </a>
       </td>          
       <td scope="row">
         <a class="fn_link" href="remove-user.php?id=<?php echo $row["customer_id"] ?>">
-          <i class='fa fa-trash'></i>
+          <i class='fa fa-trash' style="color:red;"></i>
         </a>
       </td>         
     </tr>
@@ -89,33 +89,29 @@ while($row = $result->fetch_assoc()) {
 <!--Pagination-->
 <?php
     include "includes/config.php"; 
-    // Pagination btn using php with active effects 
+    // Pagination button using PHP with active effects 
     $sql1 = "SELECT * FROM customer";
     $result1 = mysqli_query($conn, $sql1) or die("Query Failed.");
 
-    if(mysqli_num_rows($result1) > 0){
+    if(mysqli_num_rows($result1) > 0) {
         $total_products = mysqli_num_rows($result1);
         $total_page = ceil($total_products / $limit);
 ?>
     <nav aria-label="..." style="margin-left: 10px;">
       <ul class="pagination pagination-sm">
-
-
-<?php 
-        for($i=1; $i<=$total_page; $i++){
-            //important this is for active effects that denote in which page you are in current position
-            if($page==$i) {
-                $active = "active";
-            } else {
-                $active = "";
-            }
+        <?php 
+            for($i = 1; $i <= $total_page; $i++) {
+                // Add active class only for the current page
+                $active = ($page == $i) ? "active" : "";
         ?>
-        <li class="page-item">
-            <a class="page-link <?php echo $active; // page number ?>" href="users.php?page=<?php echo $i; // page number ?>">
-            <?php echo $i; // page number ?>
+        <li class="page-item <?php echo $active; ?>">
+            <a class="page-link" 
+               href="users.php?page=<?php echo $i; ?>" 
+               style="<?php echo ($page == $i) ? 'color: white; background-color: red; border: 1px solid red;' : ''; ?> color:black;">
+                <?php echo $i; ?>
             </a>
         </li>
-        <?php }} ?>
-
+        <?php } ?>
       </ul>
     </nav>
+<?php } ?>

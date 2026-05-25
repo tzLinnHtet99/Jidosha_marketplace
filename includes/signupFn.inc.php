@@ -1,7 +1,6 @@
 
 <?php
-//this all are input validity functions that will provide true/false for error finding 
-//in case condition not matched--it executes during signup 
+
 
 function emptyInputSignup($name, $email,  $number,$address, $pwd,$rpwd){
     $result;
@@ -16,7 +15,7 @@ function emptyInputSignup($name, $email,  $number,$address, $pwd,$rpwd){
 
 function invalidPhone($number){
     $result;
-    if (strlen($number) < 11) { 
+    if (strlen($number) < 5) { 
                  $result = true;   
     }
      else{
@@ -24,6 +23,8 @@ function invalidPhone($number){
      }
                  return $result;
 }
+
+
 
 function invalidEmail($email){
     $result;
@@ -51,12 +52,10 @@ function pwdMatch($pwd,$rpwd) {
 
 
 function createUser($name,$email,$address,$pwd,$number){
-    //making config as we need this everytime we can just use it through include_once
-//1st step for database php connection
 $serverName = "localhost";
 $dBUsername = "root";
-$dBPassword = "";
-$dBName = "electric-shop";
+$dBPassword = "mysql";
+$dBName = "ecommerce";
 
 //Before we can access data in the MySQL database, we need to be able to connect to the server i.e php
 $conn = new mysqli($serverName,$dBUsername,$dBPassword,$dBName );

@@ -1,15 +1,18 @@
-<?php  session_start();
- include_once 'includes/config.php';
-//  all functions
+<?php  
+session_start();
+include_once 'includes/config.php';
+// All functions
 require_once 'functions/functions.php';
 
- //run whenever this file is used no need of isset or any condition to get website image footer etc
- $sql5 ="SELECT * FROM  settings;";
- $result5 = $conn->query($sql5);
- $row5 = $result5->fetch_assoc();
- $_SESSION['web-name'] = $row5['website_name'];
- $_SESSION['web-img'] = $row5['website_logo'];
- $_SESSION['web-footer'] = $row5['website_footer'];
+// Fetch website settings and store them in session
+$sql5 = "SELECT * FROM settings;";
+$result5 = $conn->query($sql5);
+if ($result5->num_rows > 0) {
+    $row5 = $result5->fetch_assoc();
+    $_SESSION['web-name'] = $row5['website_name'];
+    $_SESSION['web-img'] = $row5['website_logo'];
+    $_SESSION['web-footer'] = $row5['website_footer'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,7 +26,7 @@ require_once 'functions/functions.php';
       integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
       crossorigin="anonymous"
     />
-    <title>Login(USER)</title>
+    <title>Login (USER)</title>
     <style>
       * {
         box-sizing: border-box;
@@ -57,20 +60,23 @@ require_once 'functions/functions.php';
     </style>
   </head>
   <body>
+    <?php 
+    // If user is already logged in, redirect to profile
+    if (isset($_SESSION['id'])) {
+        header("Location: profile.php?id=" . $_SESSION['id']);
+        exit;
+    }
+    ?>
 
-  	 <?php 
-     if( !( isset( $_SESSION['id']))){
-     ?>
-    <form action="<?php echo $_SERVER['PHP_SELF']; ?> " method="post">
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post">
       <div class="logo-box">
         <img
-          src="admin/upload/<?php echo $_SESSION['web-img']; ?>"
+          src="admin/upload/<?php echo htmlspecialchars($_SESSION['web-img']); ?>"
           alt="logo"
           width="200px"
         />
       </div>
       <div class="row mb-3">
-        <!-- <label for="inputEmail3" class="col-sm-2 col-form-label">Email</label> -->
         <div class="col-sm-12">
           <input
             id="inputEmail"
@@ -78,13 +84,11 @@ require_once 'functions/functions.php';
             type="email"
             class="form-control"
             placeholder="Email"
+            required
           />
         </div>
       </div>
       <div class="row mb-3">
-        <!-- <label for="inputPassword3" class="col-sm-2 col-form-label"
-          >Password</label
-        > -->
         <div class="col-sm-12">
           <input
             id="inputPassword"
@@ -92,6 +96,7 @@ require_once 'functions/functions.php';
             type="password"
             class="form-control"
             placeholder="Password"
+            required
           />
         </div>
       </div>
@@ -101,76 +106,46 @@ require_once 'functions/functions.php';
           <div class="form-check">
             <input class="form-check-input" type="checkbox" id="gridCheck1" />
             <label class="form-check-label" for="gridCheck1">
-              Remeber Me
+              Remember Me
             </label>
           </div>
         </div>
       </div>
       <div style="float: right">
-        <button 
-        type="submit" 
-        class="btn btn-primary">
-        <a href="./signup.php" id="signup-btn">
-             Sign up
-		</a>
-           
-        </button>
-
-        <button 
-        type="submit" 
-        class="btn btn-primary"
-        name="login">
-            Sign in
-        </button>
+        <a href="./signup.php" class="btn btn-danger" id="signup-btn">Sign up</a>
+        <button type="submit" class="btn btn-danger" name="login">Sign in</button>
       </div>
     </form>
 
-	<?php }?>
+    <?php
+    if (isset($_POST['login'])) {
+        // Sanitize user inputs
+        $email = mysqli_real_escape_string($conn, $_POST['email']);
+        $password = mysqli_real_escape_string($conn, $_POST['pwd']);
 
-    
-	<?php
- //1st step(i.e connection) done through config file
-if(isset($_POST['login'])){
+        // Check if email exists in the database
+        $sql = "SELECT * FROM customer WHERE customer_email='{$email}' LIMIT 1;";
+        $result = $conn->query($sql);
 
-    if(empty($_POST['email'])){
-           echo "<h4 id='error_login'>Enter email</h4>";
-    }
+        if ($result->num_rows === 1) {
+            $row = $result->fetch_assoc();
 
-    if(empty($_POST['pwd'])){
-        echo "<h4 id='error_login'>Enter password</h4>";
- }
+            // Use password_verify for hashed passwords
+            if ($password === $row['customer_pwd']) { // Replace with password_verify($password, $row['customer_pwd']) if using hashed passwords
+                // Create session variables for user
+                $_SESSION['id'] = $row['customer_id'];
+                $_SESSION['customer_role'] = $row['customer_role'];
 
-$email = mysqli_real_escape_string($conn,$_POST['email']);
-$password =mysqli_real_escape_string($conn,$_POST['pwd']);
-
-$sql ="SELECT * FROM  customer WHERE customer_email='{$email}';";
-$result = $conn->query($sql);
-
-if($result->num_rows==1){ //if any one data found go inside it
-    $row = $result->fetch_assoc();
-    if($password == $row['customer_pwd']){
-
-    //session will be created only if users email and passwords matched
-	session_start();
-	$_SESSION['id'] = $row['customer_id'];
-	$_SESSION['customer_role'] = $row['customer_role'];
-
-    header("location:profile.php?id={$_SESSION['id']}");
-            // put exit after a redirect as header() does not stop execution
-            exit;}else{
-                echo "<h4 id='error_login'>Incorrect password</h4>";//as user get inside if statem if userEmail matched
+                // Redirect to profile
+                header("Location: profile.php?id=" . $_SESSION['id']);
+                exit;
+            } else {
+                echo "<h4 id='error_login' class='text-danger text-center'>Incorrect password</h4>";
             }
-
-
-}else{
-    if($_POST['email']){ //it means it will run if email field is filled
-    echo "<h4 id='error_login'>(unavailable) please signup first</h4>";
+        } else {
+            echo "<h4 id='error_login' class='text-danger text-center'>Email not found. Please sign up first.</h4>";
+        }
     }
-}
-}//end of 1st ifstatement
-
-?>
-
-
+    ?>
   </body>
 </html>

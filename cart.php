@@ -1,159 +1,239 @@
-<?php include_once('./includes/headerNav.php'); ?>
+<?php 
+include_once('./includes/headerNav.php'); 
+include_once('./dbsource.php');  
 
-<div class="overlay" data-overlay></div>
-<!--
-    - HEADER
-  -->
+// Start the session
+session_start();
 
-<header>
-  <!-- top head action, search etc in php -->
-  <!-- inc/topheadactions.php -->
-  <?php require_once './includes/topheadactions.php'; ?>
-  <!-- desktop navigation -->
-  <!-- inc/desktopnav.php -->
-  <?php require_once './includes/desktopnav.php' ?>
-  <!-- mobile nav in php -->
-  <!-- inc/mobilenav.php -->
-  <?php require_once './includes/mobilenav.php'; ?>
-
-<!-- style -->
-    <style>
-      :root{
-         --main-maroon: #CE5959;
-        --deep-maroon: #89375F;
-      }
-      td,th{
-        text-align:center;
-      }
-      td img{
-        margin-left:auto;
-        margin-right:auto;
-      }
-      .delete-icon{
-        color:var(--bittersweet);     
-        cursor: pointer; 
-      }
-  .child-register-btn {
-    margin-top:20px;
-    width:85%;
-    margin-left:auto;
-    margin-right:auto;
-}
-.child-register-btn p {
-  width: 350px;
-  height: 60px;
-  background-color: var( --main-maroon);
-  box-shadow: 0px 0px 4px #615f5f;
-  line-height: 60px;
-  color: #FFFFFF;
-  margin-left: auto;
-  border-radius: 8px;
-  text-align: center;
-  cursor: pointer;
-  font-size: 19px;
-  font-weight: 600;
-}
-@media screen and (max-width: 794px) {
- 
-  .child-register-btn {
-    margin-top:30px;
-  
-}
- .child-register-btn p {
-   width: 100%;
- }
+if (isset($_POST['place_order']) && !isset($_SESSION['id'])) {
+    header("Location: login.php");
+    exit; 
 }
 
-    </style>
-</header>
-
-
-
-
-
-<!--
-    - MAIN
-  -->
-
-<main>
-
-    <div class="product-container">
-        <div class="container">
-            <!--
-                - SIDEBAR
-           -->
-
-
-           <table>
-  <tr>
-    <th>Image</th>
-    <th>Name</th>
-    <th>Price</th>
-    <th>Quantity</th>
-  </tr>
-  <?php
-
-  if(isset($_SESSION['mycart']))
-  {
-    foreach($_SESSION['mycart'] as $value)
-    {
-  
-  
-    ?>
-    <tr>
-      <td>
-      <img class="cart-product-image" src="./admin/upload/<?php echo $value['product_img'] ?>"  alt="">
-      </td>
-      <td><?php echo  $value['name']; ?></td>
-      <td><?php echo  "$".$value['price']; ?></td>
-      <td ><?php echo $value['product_qty']; ?></td>
-    </tr>
-  
-    <?php
-    }}else
-    {
-
-    
-  
-    ?>
-        <tr >
-      <td colspan='4' >No item available in cart</td>
-    </tr>
-
-    <?php
+// Handle cart actions
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Delete item
+    if (isset($_POST['delete_item'])) {
+        $deleteKey = $_POST['delete_item'];
+        if (isset($_SESSION['mycart'][$deleteKey])) {
+            unset($_SESSION['mycart'][$deleteKey]);
+        }
     }
 
-    ?>
+    // Increase quantity
+    if (isset($_POST['increase_qty'])) {
+        $increaseKey = $_POST['increase_qty'];
+        if (isset($_SESSION['mycart'][$increaseKey])) {
+            $_SESSION['mycart'][$increaseKey]['product_qty'] += 1;
+        }
+    }
 
-  
- 
+    // Decrease quantity
+    if (isset($_POST['decrease_qty'])) {
+        $decreaseKey = $_POST['decrease_qty'];
+        if (isset($_SESSION['mycart'][$decreaseKey]) && $_SESSION['mycart'][$decreaseKey]['product_qty'] > 1) {
+            $_SESSION['mycart'][$decreaseKey]['product_qty'] -= 1;
+        }
+    }
+     // Handle placing the order
+  if (isset($_POST['place_order'])) {
+    if (isset($_SESSION['mycart']) && !empty($_SESSION['mycart'])) {
+      // Check if the user is logged in
+      if (isset($_SESSION['id'])) {
+        $userId = $_SESSION['id']; // Use the logged-in user's ID
 
-</table>
+        foreach ($_SESSION['mycart'] as $key => $value) {
+          $productName = $value['name'];
+          $productPrice = $value['price'];
+          $quantity = $value['product_qty'];
+          $totalPrice = $productPrice * $quantity;
 
+          // Insert query
+          $sql = "INSERT INTO orders (product_name, product_price, quantity, total_price, user_id) 
+                  VALUES ('$productName', '$productPrice', '$quantity', '$totalPrice', '$userId')";
 
-     
-     </div>
+          if (mysqli_query($conn, $sql)) {
+            // Successfully inserted into the orders table
+            echo "<script>
+                    alert('Order placed successfully!');
+                    window.location.href = 'profile.php';
+                  </script>";
+          } else {
+            echo "Error placing order: " . mysqli_error($conn);
+          }
+        }
 
-           
-        </div>
+        // Clear the cart after placing the order
+        unset($_SESSION['mycart']);
+      } else {
+        echo "You must be logged in to place an order.";
+      }
+    }
+  }
+}
+?>
+
+<div class="overlay" data-overlay></div>
+
+<header>
+  <?php require_once './includes/topheadactions.php'; ?>
+  <?php require_once './includes/desktopnav.php'; ?>
+  <?php require_once './includes/mobilenav.php'; ?>
+
+  <style>
+    :root {
+      --main-maroon: #CE5959;
+      --deep-maroon: #89375F;
+    }
+
+    td, th {
+      text-align: center;
+    }
+
+    td img {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .quantity-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .quantity-controls button {
+      padding: 5px 10px;
+      background-color: var(--main-maroon);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .quantity-controls button:hover {
+      background-color: var(--deep-maroon);
+    }
+
+    .child-register-btn {
+      margin-top: 20px;
+      width: 70%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .child-register-btn p{
+      width: 200px;
+      height: 60px;
+      background-color: gray;
+      box-shadow: 0px 0px 4pxrgb(173, 169, 169);
+      line-height: 60px;
+      color: #FFFFFF;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .total-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--deep-maroon);
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    @media screen and (max-width: 794px) {
+      .child-register-btn {
+        margin-top: 30px;
+      }
+
+      .child-register-btn p {
+        width: 100%;
+      }
+    }
+  </style>
+</header>
+
+<main>
+  <div class="product-container">
+    <div class="container">
+      <table>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Action</th>
+        </tr>
+        <?php
+        $totalPrice = 0; // Initialize total price
+
+        if (isset($_SESSION['mycart']) && !empty($_SESSION['mycart'])) {
+          foreach ($_SESSION['mycart'] as $key => $value) {
+            // Calculate the total price for each item (price * quantity)
+            $itemTotal = $value['price'] * $value['product_qty'];
+            $totalPrice += $itemTotal; // Add to the total cart price
+        ?>
+            <tr>
+              <td>
+                <img class="cart-product-image" src="./admin/upload/<?php echo $value['product_img']; ?>" alt="">
+              </td>
+              <td><?php echo $value['name']; ?></td>
+              <td><?php echo "$" . $value['price']; ?></td>
+              <td>
+                <div class="quantity-controls">
+                  <form method="POST" action="cart.php" style="display: inline;">
+                    <button type="submit" name="decrease_qty" value="<?php echo $key; ?>">-</button>
+                  </form>
+                  <?php echo $value['product_qty']; ?>
+                  <form method="POST" action="cart.php" style="display: inline;">
+                    <button type="submit" name="increase_qty" value="<?php echo $key; ?>">+</button>
+                  </form>
+                </div>
+              </td>
+              <td>
+                <form method="POST" action="cart.php" style="display: inline;">
+                  <button type="submit" name="delete_item" value="<?php echo $key; ?>" class="delete-icon">❌</button>
+                </form>
+              </td>
+            </tr>
+          <?php
+          }
+        } else {
+          ?>
+          <tr>
+            <td colspan='5'>No item available in cart</td>
+          </tr>
+        <?php
+        }
+        ?>
+      </table>
+    </div>
+  </div>
+
+  <?php
+  if (isset($_SESSION['mycart']) && !empty($_SESSION['mycart'])) {
+  ?>
+    <!-- Total Price Section -->
+    <div class="total-price">
+      Total Price: $<?php echo number_format($totalPrice, 2); ?>
     </div>
 
-    <?php
-
-if(isset($_SESSION['mycart']))
-            { 
-   ?>
-    <div class="child-register-btn">
-                               
-                               <p > <a href="checkout.php" style="color:#FFFFFF">Proceed To CheckOut</a>
-                                </p>
-                           </div>
-
-                           <?php
-}
-
-                           ?>
+    <!-- Checkout Button -->
+    <form method="POST" action="">
+      <div class="child-register-btn">
+        <button type="submit" name="place_order">
+          Proceed To Order
+        </button>
+      </div>
+    </form>
+  <?php
+  } else {
+    echo '<div class="total-price">Please add items to your cart before proceeding to checkout.</div>';
+  }
+  ?>
 </main>
-
-
 <?php require_once './includes/footer.php'; ?>

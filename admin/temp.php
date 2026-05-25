@@ -99,7 +99,7 @@
         <button 
         type="submit" 
         name="login" 
-        class="btn btn-primary"
+        class="btn btn-danger"
         >
             Sign in
         </button>

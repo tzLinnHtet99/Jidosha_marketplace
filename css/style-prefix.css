@@ -1095,7 +1095,7 @@ body::-webkit-scrollbar-thumb:hover { background: hsl(0, 0%, 70%); }
 
 .sidebar-submenu-category-list.active {
   padding: 13px 0 8px;
-  max-height: 122px;
+  max-height: 150px;
   visibility: visible;
 }
 
@@ -2995,7 +2995,7 @@ footer {
    * #TESTIMONIALS, CTA & SERVICE 
    */
 
-  .testimonials-box {
+  /* .testimonials-box {
     display: -webkit-box;
     display: -webkit-flex;
     display: -ms-flexbox;
@@ -3018,7 +3018,7 @@ footer {
     width: -webkit-calc(50% - 15px);
     width: calc(50% - 15px);
     margin-bottom: 0;
-  }
+  } */
 
   .service { width: 100%; }
 
@@ -3123,7 +3123,7 @@ footer {
    * #TESTIMONIALS, CTA, SERVICE
    */
 
-  .testimonial, .service {
+  .testimonial {
     min-width: -webkit-calc(25% - 20px);
     min-width: calc(25% - 20px);
     width: -webkit-calc(25% - 20px);

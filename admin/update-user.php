@@ -81,7 +81,7 @@
         </select>
       </div>
       <div class="col-12">
-        <button type="submit" class="btn btn-primary" name="update">
+        <button type="submit" class="btn btn-danger" name="update">
           Update
         </button>
       </div>

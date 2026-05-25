@@ -6,12 +6,11 @@
     }
  ?>
 
-<!-- <h4>All Posts</h4>
-<h5><a href="add-post.php">Add Post</a></h5> -->
+
 
     <div class="d-flex" style="justify-content: space-between; padding: 18px">
       <h1>PRODUCTS</h1>
-      <button type="button" class="btn btn-primary btn-lg">
+      <button type="button" class="btn btn-danger btn-lg">
         <a class="btn" href="add-post.php">ADD Products</a>
       </button>
     </div>
@@ -64,7 +63,6 @@
 
 <div class="table-cont">
 <table class="table">
-    <!-- tablehead html -->
   <thead>
     <tr>
       <th scope="col">S.No</th>
@@ -76,13 +74,9 @@
       <th scope="col">Delete</th>
     </tr>
   </thead>
- <!-- tablehead html end -->
 
- <!-- tabledata body html -->
   <tbody class="table-group-divider">
-     <!-- data row1 -->
 <?php
-  // output data of each row
   while($row = $result->fetch_assoc()) { //this will run for every row at a time and run until row finished
   $sn = $sn+1;
 ?>
@@ -94,12 +88,12 @@
       <td><?php echo  $row["product_author"] ?></td>
       <td>
         <a class="fn_link" href="update-post.php?id=<?php echo $row["product_id"] ?>">
-        <i class='fa fa-edit'></i>
+        <i class='fa fa-edit' style="color: red;"></i>
         </a>
       </td>
       <td>
         <a class="fn_link" href="remove-post.php?id=<?php echo $row["product_id"] ?>">
-        <i class='fa fa-trash'></i>
+        <i class='fa fa-trash' style="color: red;"></i>
         </a>
       </td>
     </tr>
@@ -109,7 +103,6 @@
   $conn->close(); 
 ?>
 </tbody>
-<!-- tabledata body end -->
 
 </table>
 </div>
@@ -126,27 +119,23 @@
         $total_page = ceil($total_products / $limit);
 
 ?>
-    <nav aria-label="..." style="margin-left: 10px;">
-      <ul class="pagination pagination-sm">
+<nav aria-label="..." style="margin-left: 10px;">
+  <ul class="pagination pagination-sm">
+    <?php 
+        for($i = 1; $i <= $total_page; $i++) {
+            // Add active class only for the current page
+            $active = ($page == $i) ? "active" : "";
+    ?>
+    <li class="page-item <?php echo $active; ?>">
+        <a class="page-link" 
+           href="post.php?page=<?php echo $i; ?>" 
+           style="<?php echo ($page == $i) ? 'color: white; background-color: red; border: 1px solid red;' : ''; ?> color:black;">
+            <?php echo $i; ?>
+        </a>
+    </li>
+    <?php }} ?>
+  </ul>
+</nav>
 
-
-        <?php 
-            for($i=1; $i<=$total_page; $i++){
-                //important this is for active effects that denote in which page you are in current position
-                if ($page==$i) {
-                    $active = "active";
-                } else {
-                    $active = "";
-                }
-        ?>
-        <li class="page-item">
-            <a class="page-link <?php echo $active; // page number ?>" href="post.php?page=<?php echo $i; // page number ?>">
-            <?php echo $i; // page number ?>
-            </a>
-        </li>
-        <?php }} ?>
-
-      </ul>
-    </nav>
 
 

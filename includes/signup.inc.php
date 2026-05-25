@@ -4,7 +4,7 @@
 
 if(isset($_POST['submit'])){
    
-    //ACCESSING all the input value from its name(key) given in form through its post associative array
+   
     $name = $_POST['name'];
     $email = $_POST['email'];
     $address = $_POST['address'];

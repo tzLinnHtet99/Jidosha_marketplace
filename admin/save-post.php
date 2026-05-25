@@ -1,45 +1,73 @@
 <?php
 include "includes/config.php";
 
-//1st restriction or condition before it is going to be uploaded on database
-//these are required for only pic upload
-if(isset($_FILES['prod-img'])){
-  $file_name = $_FILES['prod-img']['name'];
-  $file_size = $_FILES['prod-img']['size'];
-  //tmp_name ---	A temporary address where the file is located before processing the upload request
-  $file_tmp = $_FILES['prod-img']['tmp_name']; 
-  $file_type = $_FILES['prod-img']['type'];
-  $tmp = explode('.',$file_name);
-  $file_ext = end($tmp);
-  $extensions = array("jpeg","jpg","png");
+// Initialize error variable
+$error = true; 
 
-  if(in_array($file_ext,$extensions) === false)
-  {
-    echo "This extension isn't allowed , please choose a jpg,jpeg or png file.";
-    die();
-  }
-  else if($file_size >= 2097152){
-    echo "file size must be less 2mb";
-    die();
-  }
-  else{
-    //if error not occurs than this will run so we can make 
-    $error = false;
-    // if every things is okay than move pic to upload (file going to be sent,destination where file is saved)
-    move_uploaded_file($file_tmp,"upload/".$file_name);
-  }
-}//main if-end
+// Handle image upload
+if (isset($_FILES['prod-img'])) {
+    $file_name = $_FILES['prod-img']['name'];
+    $file_size = $_FILES['prod-img']['size'];
+    $file_tmp = $_FILES['prod-img']['tmp_name']; 
+    $file_type = $_FILES['prod-img']['type'];
+    $tmp = explode('.', $file_name);
+    $file_ext = end($tmp);
+    $extensions = array("jpeg", "jpg", "png");
 
-//now finally if all condition good i.e error=false than save-post to database
-   if($error===false){
+    if (in_array($file_ext, $extensions) === false || strpos($file_type, 'image/') === false) {
+        echo "This extension isn't allowed, please choose a valid image file (jpg, jpeg, png).";
+        die();
+    } else if ($file_size >= 2097152) {  // 2MB
+        echo "File size must be less than 2MB.";
+        die();
+    } else {
+        // Generate unique file name
+        $file_name_new = uniqid('', true) . "." . $file_ext;
+        // Move the uploaded file
+        if (move_uploaded_file($file_tmp, "upload/" . $file_name_new)) {
+            $error = false;  // Set error to false once upload is successful
+        } else {
+            echo "Failed to upload the file.";
+            die();
+        }
+    }
+}
+
+if ($error === false) {
     session_start();
-    $today_date =  date("j,n,Y"); 
+    $today_date = date("j,n,Y"); 
     $author = $_SESSION['customer_name'];
-    $sql="INSERT INTO products 
-                      (product_catag,product_title,product_price,discounted_price,product_desc,product_date,product_img,product_left,product_author)
-               VALUES ('{$_POST['prod-category']}','{$_POST['prod-title']}','{$_POST['prod-price']}','{$_POST['prod-discount']}','{$_POST['prod-desc']}','{$today_date}','{$file_name}','{$_POST['noofitem']}','{$author}');";
-    $result = $conn->query($sql);
+
+    // Escape user inputs
+    $product_category = $conn->real_escape_string($_POST['prod-category']);
+    $product_title = $conn->real_escape_string($_POST['prod-title']);
+    $product_price = $conn->real_escape_string($_POST['prod-price']);
+    $product_discount = $conn->real_escape_string($_POST['prod-discount']);
+    $product_desc = $conn->real_escape_string($_POST['prod-desc']);
+    $product_left = $conn->real_escape_string($_POST['noofitem']);
+
+    $product_brand = $conn->real_escape_string($_POST['prod-brand']);
+$product_model = $conn->real_escape_string($_POST['prod-model']);
+$product_year = $conn->real_escape_string($_POST['prod-year']);
+
+
+    // SQL query to insert data into database
+    // $sql = "INSERT INTO products (product_catag, product_title, product_price, discounted_price, product_desc, product_date, product_img, product_left, product_author)
+    //         VALUES ('$product_category', '$product_title', '$product_price', '$product_discount', '$product_desc', '$today_date', '$file_name_new', '$product_left', '$author')";
+    // $sql = "INSERT INTO products (product_catag, product_title, product_price, discounted_price, product_desc, product_date, product_img, product_left, product_author, image_1)
+    //     VALUES ('$product_category', '$product_title', '$product_price', '$product_discount', '$product_desc', '$today_date', '$file_name_new', '$product_left', '$author', '$file_name_new')";
+
+    $sql = "INSERT INTO products (product_catag, product_title, product_price, discounted_price, product_desc, product_date, product_img, product_left, product_author, image_1, brand_name, model, year)
+    VALUES ('$product_category', '$product_title', '$product_price', '$product_discount', '$product_desc', '$today_date', '$file_name_new', '$product_left', '$author', '$file_name_new', '$product_brand', '$product_model', '$product_year')";
+
+
+    // Execute query
+    if ($conn->query($sql) === TRUE) {
+        header("Location: post.php?success");
+    } else {
+        echo "Error: " . $conn->error;
+    }
+
     $conn->close();
-    header("location:post.php?success");
-   }
-    ?>
+}
+?>

@@ -27,17 +27,18 @@
       .text-white > h6:hover {
         color: #f2f2f2;
       }
+     
 </style>
 </head>
 <body>
 
     <nav
-      class="navbar navbar-expand-lg bg-body-tertiary bg-primary"
+      class="navbar navbar-expand-lg bg-body-tertiary bg-secondary"
       style="text-transform: uppercase"
     >
       <div class="container-fluid">
         <a class="navbar-brand text-white" href="../index.php">
-          <h2>Store</h2>
+          <h2>Auto Launch</h2>
         </a>
         <button
           class="navbar-toggler"
@@ -67,8 +68,8 @@
               </a>
             </li>
             <li class="nav- text-white">
-              <a class="nav-link active text-white" href="catagory.php">
-                <h6>Catagory</h6>
+              <a class="nav-link active text-white" href="order.php">
+                <h6>Order</h6>
               </a>
             </li>
             <li class="nav-item">

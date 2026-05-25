@@ -23,7 +23,7 @@
 
       .page-item-number>a {
           text-decoration: none;
-          color: rgb(48, 132, 249);
+          color: rgba(249, 48, 48, 0.788);
       }
 
       .page-item-number:hover {

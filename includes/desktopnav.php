@@ -1,5 +1,38 @@
+<style>
+  .menu-category {
+  position: relative;
+}
 
+.menu-category .dropdown-menu {
+  display: none;
+  position: absolute;
+  background: white;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #ddd;
+  min-width: 150px;
+  z-index: 1000;
+}
 
+.menu-category:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li {
+  padding: 10px 20px;
+}
+
+.dropdown-menu li a {
+  color: black;
+  text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+</style>
 <!-- desktop navigation -->
 <nav class="desktop-navigation-menu">
   <div class="container">
@@ -11,13 +44,37 @@
         </a>
       </li>
 
-      <li class="menu-category">
-        <a href="./category.php?category=<?php echo "men"; ?>" class="menu-title">Men's</a>
+      <!-- <li class="menu-category">
+        <a href="./category.php?category=<?php echo "toyota"; ?>" class="menu-title">Toyota</a>
       </li>
 
       <li class="menu-category">
-        <a href="./category.php?category=<?php echo "women"; ?>" class="menu-title">Women's</a>
+        <a href="./category.php?category=<?php echo "bmw"; ?>" class="menu-title">Bmw</a>
+      </li> -->
+        <!-- Dropdown Menu for Products -->
+        <li class="menu-category dropdown">
+        <a href="#" class="menu-title dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          Products
+        </a>
+        <ul class="dropdown-menu">
+          <li>
+            <a class="dropdown-item" href="./category.php?category=toyota">Toyota</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="./category.php?category=bmw">BMW</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="./category.php?category=honda">Honda</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="./category.php?category=suzuki">Suzuki</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="./category.php?category=mercedes">Mercedes</a>
+          </li>
+        </ul>
       </li>
+     
 
       <li class="menu-category">
         <a href="contact.php?id=<?php echo (isset( $_SESSION['customer_name']))? $_SESSION['id']: 'unknown';?>" class="menu-title">
